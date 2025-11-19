@@ -1,0 +1,35 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c11
+TARGET = framework_usuarios
+
+# Arquivos fonte
+SRC = main.c usuario.c bst.c hash.c grafo.c utils.c
+
+# Arquivos objeto
+OBJ = $(SRC:.c=.o)
+
+# Regra principal
+all: $(TARGET)
+
+$(TARGET): $(OBJ)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ)
+	@echo "Compilação concluída! Execute com: ./$(TARGET)"
+
+# Regras para arquivos objeto
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Limpeza
+clean:
+	rm -f $(OBJ) $(TARGET)
+	@echo "Arquivos removidos!"
+
+# Execução
+run: $(TARGET)
+	./$(TARGET)
+
+# Debug
+debug: CFLAGS += -g
+debug: clean $(TARGET)
+
+.PHONY: all clean run debug
